@@ -30,8 +30,12 @@ export const env = {
   DB_HOST: process.env.DB_HOST || "localhost",
   DB_PORT: process.env.DB_PORT || "1521",
   DB_SERVICE: process.env.DB_SERVICE || "orcl",
+  DB_TYPE: process.env.DB_TYPE || "oracle",
   DB_CONNECT_STRING:
     parsedDbUrl?.connectString
     || process.env.DB_CONNECT_STRING
     || `${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "1521"}/${process.env.DB_SERVICE || "orcl"}`,
+
+  CACHE_DRIVER: process.env.CACHE_DRIVER || (process.env.NODE_ENV === "test" ? "memory" : "sqlite"),
+  CACHE_TTL_MS: process.env.CACHE_TTL_MS ? Number.parseInt(process.env.CACHE_TTL_MS, 10) : 60_000,
 };

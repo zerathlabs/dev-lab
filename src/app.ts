@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import { cacheMiddleware, errorMiddleware, loggerMiddleware, notFoundMiddleware } from "./middleware/index.js";
 import { healthRouter } from "./modules/health/index.js";
 import { apiRouter } from "./modules/index.js";
 import { jsonTestRouter } from "./modules/json-test/index.js";
@@ -11,6 +12,12 @@ export const app = express();
 // Enable CORS for team testing across local network
 app.use(cors());
 app.use(express.json());
+
+// Custom structured Request Logger Middleware
+app.use(loggerMiddleware());
+
+// Apply caching for static / root endpoints (e.g. 30s TTL)
+app.use("/", cacheMiddleware({ durationMs: 30_000 }));
 
 // Base root endpoint
 app.get("/", (_req, res) => {
@@ -37,24 +44,7 @@ routes.forEach(({ path, router }) => {
 });
 
 // 404 Catch-All Middleware for unmatched routes
-app.use((_req, res) => {
-  res.status(404).json({
-    success: false,
-    error: "Resource or endpoint not found",
-  });
-});
+app.use(notFoundMiddleware);
 
 // Centralized Global Error Handling Middleware
-app.use(
-  (
-    err: Error,
-    _req: express.Request,
-    res: express.Response,
-    _next: express.NextFunction,
-  ) => {
-    res.status(500).json({
-      success: false,
-      error: err.message || "Internal Server Error",
-    });
-  },
-);
+app.use(errorMiddleware);

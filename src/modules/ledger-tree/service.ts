@@ -1,6 +1,6 @@
-import type { FlatLedgerRow, LedgerTreeResponse, TreeNode } from "./model";
+import type { FlatLedgerRow, LedgerTreeResponse, TreeNode } from "./model.js";
 import { sql } from "kysely";
-import { db } from "@/db";
+import { db, withDbRetry } from "@/db/index.js";
 
 /**
  * High-performance O(N) single-pass tree builder using Hash Map lookup.
@@ -108,7 +108,8 @@ export function buildLedgerTree(rows: FlatLedgerRow[]): TreeNode[] {
 }
 
 export async function fetchLedgerTree(): Promise<LedgerTreeResponse> {
-  const result = await sql<FlatLedgerRow>`
+  const result = await withDbRetry(() =>
+    sql<FlatLedgerRow>`
     SELECT DISTINCT 
       g1.group1code mcode, g1.group1desc mgroup, g2.group2code gcode, g2.group2desc grp, g3.group3code scode, g3.group3desc sgroup,
       l1.div_code, L1.ACCOUNTCODE, a.accountdesc, CASE WHEN NVL(l1.OPBAL,'N')='Y' THEN 'OPB' ELSE TO_CHAR(L1.docdate,'MON') END month,
@@ -139,7 +140,8 @@ export async function fetchLedgerTree(): Promise<LedgerTreeResponse> {
     GROUP BY g1.group1code, g1.group1desc, g2.group2code, g2.group2desc, g3.group3code, g3.group3desc,
       l1.div_code, L1.ACCOUNTCODE, a.accountdesc, l1.docno, l1.docdate, l1.narration, l1.sledcode, s.sleddesc,
       CASE WHEN NVL(l1.OPBAL,'N')='Y' THEN 'OPB' ELSE TO_CHAR(L1.docdate,'MON') END
-  `.execute(db);
+  `.execute(db),
+  );
   const tree = buildLedgerTree(result.rows);
   return {
     success: true,
