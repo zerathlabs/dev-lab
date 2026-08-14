@@ -24,7 +24,7 @@ export async function initDatabase(): Promise<Kysely<Database>> {
   });
 
   db = new Kysely<Database>({
-    dialect: new OracleDialect({ pool } as any),
+    dialect: new OracleDialect({ pool }),
   });
 
   return db;

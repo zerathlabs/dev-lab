@@ -1,17 +1,37 @@
 import "dotenv/config";
 
+function parseDatabaseUrl(url?: string) {
+  if (!url)
+    return null;
+  try {
+    const formattedUrl = url.startsWith("oracle://") ? url : `oracle://${url}`;
+    const parsed = new URL(formattedUrl);
+    const pathname = parsed.pathname.startsWith("/") ? parsed.pathname.slice(1) : parsed.pathname;
+    return {
+      username: decodeURIComponent(parsed.username),
+      password: decodeURIComponent(parsed.password),
+      connectString: `${parsed.hostname}${parsed.port ? `:${parsed.port}` : ""}/${pathname}`,
+    };
+  }
+  catch {
+    return null;
+  }
+}
+
+const parsedDbUrl = parseDatabaseUrl(process.env.DATABASE_URL);
+
 export const env = {
-  HOST: process.env.HOST || "0.0.0.0",
   PORT: process.env.PORT ? parseInt(process.env.PORT, 10) : 3005,
+  HOST: process.env.HOST || "0.0.0.0",
   NODE_ENV: process.env.NODE_ENV || "development",
-  DB_TYPE: process.env.DB_TYPE || "oracle",
+
+  DB_USERNAME: parsedDbUrl?.username || process.env.DB_USERNAME || "accts",
+  DB_PASSWORD: parsedDbUrl?.password || process.env.DB_PASSWORD || "accts",
   DB_HOST: process.env.DB_HOST || "localhost",
   DB_PORT: process.env.DB_PORT || "1521",
-  DB_USERNAME: process.env.DB_USERNAME || "accts",
-  DB_PASSWORD: process.env.DB_PASSWORD || "accts",
   DB_SERVICE: process.env.DB_SERVICE || "orcl",
-  DB_SID: process.env.DB_SID || "orcl",
   DB_CONNECT_STRING:
-    process.env.DB_CONNECT_STRING
+    parsedDbUrl?.connectString
+    || process.env.DB_CONNECT_STRING
     || `${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "1521"}/${process.env.DB_SERVICE || "orcl"}`,
 };
