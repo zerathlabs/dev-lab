@@ -7,7 +7,8 @@ healthRouter.get("/", async (_req, res) => {
   try {
     const health = await checkHealth();
     res.status(200).json(health);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(500).json({
       status: "error",
       message: (error as Error).message,

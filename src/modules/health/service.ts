@@ -1,7 +1,7 @@
+import type { HealthStatusResponse } from "./model.js";
+import { sql } from "kysely";
 import { db } from "@/db/index.js";
 import { env } from "@/env.js";
-import { sql } from "kysely";
-import type { HealthStatusResponse } from "./model.js";
 
 export async function checkHealth(): Promise<HealthStatusResponse> {
   const result = await sql<{ CURRENT_TIME: string }>`

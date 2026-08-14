@@ -1,9 +1,9 @@
+import { sql } from "kysely";
 import { app } from "./app.js";
 import { initDatabase } from "./db/index.js";
 import { env } from "./env.js";
 import { Logger } from "./utils/logger/index.js";
 import { getNetworkIpAddresses } from "./utils/network.js";
-import { sql } from "kysely";
 
 async function startServer() {
   try {
@@ -27,7 +27,8 @@ async function startServer() {
       Logger.info(`Local access:       http://localhost:${env.PORT}/`);
       if (networkIps.length === 0) {
         Logger.info(`Network access:     http://127.0.0.1:${env.PORT}/`);
-      } else {
+      }
+      else {
         for (const net of networkIps) {
           Logger.info(`Network access (${net.name}): http://${net.address}:${env.PORT}/`);
         }
@@ -37,7 +38,8 @@ async function startServer() {
       Logger.info(`- Oracle JSON Test: http://localhost:${env.PORT}/api/test-json`);
       Logger.info(`==================================================\n`);
     });
-  } catch (error) {
+  }
+  catch (error) {
     Logger.error("[Playground] Failed to connect to Oracle Database:", error);
     process.exit(1);
   }

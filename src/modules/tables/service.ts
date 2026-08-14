@@ -1,14 +1,14 @@
-import { db } from "@/db/index.js";
-import { sql } from "kysely";
 import type {
+  ColumnDetail,
+  ConstraintDetail,
   DatabaseSummaryResponse,
   TableDataResponse,
   TableDetailsResponse,
-  TableSummaryItem,
   TablesResponse,
-  ColumnDetail,
-  ConstraintDetail,
+  TableSummaryItem,
 } from "./model.js";
+import { sql } from "kysely";
+import { db } from "@/db/index.js";
 
 export async function fetchUserTables(options?: {
   search?: string;
@@ -19,26 +19,26 @@ export async function fetchUserTables(options?: {
   if (options?.details) {
     const result = searchPattern
       ? await sql<{
-        TABLE_NAME: string;
-        NUM_ROWS: number | null;
-        LAST_ANALYZED: string | null;
-      }>`
+          TABLE_NAME: string;
+          NUM_ROWS: number | null;
+          LAST_ANALYZED: string | null;
+        }>`
           SELECT TABLE_NAME, NUM_ROWS, TO_CHAR(LAST_ANALYZED, 'YYYY-MM-DD HH24:MI:SS') AS LAST_ANALYZED 
           FROM USER_TABLES 
           WHERE TABLE_NAME LIKE ${searchPattern}
           ORDER BY TABLE_NAME ASC
         `.execute(db)
       : await sql<{
-        TABLE_NAME: string;
-        NUM_ROWS: number | null;
-        LAST_ANALYZED: string | null;
-      }>`
+          TABLE_NAME: string;
+          NUM_ROWS: number | null;
+          LAST_ANALYZED: string | null;
+        }>`
           SELECT TABLE_NAME, NUM_ROWS, TO_CHAR(LAST_ANALYZED, 'YYYY-MM-DD HH24:MI:SS') AS LAST_ANALYZED 
           FROM USER_TABLES 
           ORDER BY TABLE_NAME ASC
         `.execute(db);
 
-    const tables: TableSummaryItem[] = result.rows.map((r) => ({
+    const tables: TableSummaryItem[] = result.rows.map(r => ({
       tableName: r.TABLE_NAME,
       numRows: r.NUM_ROWS !== null ? Number(r.NUM_ROWS) : null,
       lastAnalyzed: r.LAST_ANALYZED,
@@ -62,7 +62,7 @@ export async function fetchUserTables(options?: {
         SELECT TABLE_NAME FROM USER_TABLES ORDER BY TABLE_NAME ASC
       `.execute(db);
 
-  const tables = result.rows.map((r) => r.TABLE_NAME);
+  const tables = result.rows.map(r => r.TABLE_NAME);
 
   return {
     success: true,
@@ -101,7 +101,7 @@ export async function fetchTableDetails(tableName: string): Promise<TableDetails
     throw new Error(`Table "${formattedTableName}" does not exist in schema or has no columns.`);
   }
 
-  const columns: ColumnDetail[] = colsResult.rows.map((c) => ({
+  const columns: ColumnDetail[] = colsResult.rows.map(c => ({
     columnName: c.COLUMN_NAME,
     dataType: c.DATA_TYPE,
     dataLength: Number(c.DATA_LENGTH),
@@ -139,7 +139,7 @@ export async function fetchTableDetails(tableName: string): Promise<TableDetails
     C: "CHECK",
   };
 
-  const constraints: ConstraintDetail[] = constrResult.rows.map((r) => ({
+  const constraints: ConstraintDetail[] = constrResult.rows.map(r => ({
     constraintName: r.CONSTRAINT_NAME,
     constraintType: constraintTypeMap[r.CONSTRAINT_TYPE] || r.CONSTRAINT_TYPE,
     columnName: r.COLUMN_NAME,
@@ -158,7 +158,7 @@ export async function fetchTableDetails(tableName: string): Promise<TableDetails
 export async function fetchTableData(
   tableName: string,
   limit = 10,
-  offset = 0
+  offset = 0,
 ): Promise<TableDataResponse> {
   const formattedTableName = tableName.trim().toUpperCase();
 
@@ -204,10 +204,9 @@ export async function fetchDatabaseSummary(): Promise<DatabaseSummaryResponse> {
   return {
     success: true,
     totalTables: Number(countResult.rows[0]?.TOTAL_TABLES ?? 0),
-    topTablesByRows: topTablesResult.rows.map((r) => ({
+    topTablesByRows: topTablesResult.rows.map(r => ({
       tableName: r.TABLE_NAME,
       numRows: Number(r.NUM_ROWS ?? 0),
     })),
   };
 }
-

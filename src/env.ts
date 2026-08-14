@@ -12,6 +12,6 @@ export const env = {
   DB_SERVICE: process.env.DB_SERVICE || "orcl",
   DB_SID: process.env.DB_SID || "orcl",
   DB_CONNECT_STRING:
-    process.env.DB_CONNECT_STRING ||
-    `${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "1521"}/${process.env.DB_SERVICE || "orcl"}`,
+    process.env.DB_CONNECT_STRING
+    || `${process.env.DB_HOST || "localhost"}:${process.env.DB_PORT || "1521"}/${process.env.DB_SERVICE || "orcl"}`,
 };

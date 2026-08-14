@@ -16,7 +16,8 @@ tablesRouter.get("/", async (req, res) => {
 
     const data = await fetchUserTables({ search, details });
     res.status(200).json(data);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(500).json({
       success: false,
       error: (error as Error).message,
@@ -29,7 +30,8 @@ tablesRouter.get("/summary", async (_req, res) => {
   try {
     const data = await fetchDatabaseSummary();
     res.status(200).json(data);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(500).json({
       success: false,
       error: (error as Error).message,
@@ -43,7 +45,8 @@ tablesRouter.get("/:tableName", async (req, res) => {
     const { tableName } = req.params;
     const data = await fetchTableDetails(tableName);
     res.status(200).json(data);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(404).json({
       success: false,
       error: (error as Error).message,
@@ -60,11 +63,11 @@ tablesRouter.get("/:tableName/data", async (req, res) => {
 
     const data = await fetchTableData(tableName, limit, offset);
     res.status(200).json(data);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(400).json({
       success: false,
       error: (error as Error).message,
     });
   }
 });
-

@@ -1,9 +1,9 @@
 import os from "node:os";
 
-export interface NetworkAddressInfo {
+export type NetworkAddressInfo = {
   name: string;
   address: string;
-}
+};
 
 /**
  * Retrieves non-internal IPv4 addresses of local network interfaces (Ethernet, Wi-Fi, etc.).
@@ -13,7 +13,8 @@ export function getNetworkIpAddresses(): NetworkAddressInfo[] {
   const results: NetworkAddressInfo[] = [];
 
   for (const [name, nets] of Object.entries(interfaces)) {
-    if (!nets) continue;
+    if (!nets)
+      continue;
     for (const net of nets) {
       // Check for IPv4 family (handles both string 'IPv4' and number 4)
       const isIPv4 = net.family === "IPv4" || (net.family as unknown) === 4;

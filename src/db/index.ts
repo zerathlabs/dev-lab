@@ -1,9 +1,9 @@
-import { env } from "@/env.js";
-import { Logger } from "@/utils/logger/index.js";
+import type { Database } from "./types.js";
 import { Kysely } from "kysely";
 import { OracleDialect } from "kysely-oracledb";
 import oracledb from "oracledb";
-import type { Database } from "./types.js";
+import { env } from "@/env.js";
+import { Logger } from "@/utils/logger/index.js";
 
 export let db: Kysely<Database>;
 

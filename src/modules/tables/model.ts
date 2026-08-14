@@ -1,17 +1,17 @@
-export interface TableSummaryItem {
+export type TableSummaryItem = {
   tableName: string;
   numRows?: number | null;
   lastAnalyzed?: string | null;
-}
+};
 
-export interface TablesResponse {
+export type TablesResponse = {
   success: boolean;
   count: number;
   search?: string;
   tables: (string | TableSummaryItem)[];
-}
+};
 
-export interface ColumnDetail {
+export type ColumnDetail = {
   columnName: string;
   dataType: string;
   dataLength: number;
@@ -19,38 +19,37 @@ export interface ColumnDetail {
   dataScale: number | null;
   nullable: boolean;
   columnId: number;
-}
+};
 
-export interface ConstraintDetail {
+export type ConstraintDetail = {
   constraintName: string;
   constraintType: string;
   columnName: string;
   refTable?: string | null;
   refColumn?: string | null;
-}
+};
 
-export interface TableDetailsResponse {
+export type TableDetailsResponse = {
   success: boolean;
   tableName: string;
   columns: ColumnDetail[];
   constraints: ConstraintDetail[];
-}
+};
 
-export interface TableDataResponse {
+export type TableDataResponse = {
   success: boolean;
   tableName: string;
   count: number;
   limit: number;
   offset: number;
   data: Record<string, unknown>[];
-}
+};
 
-export interface DatabaseSummaryResponse {
+export type DatabaseSummaryResponse = {
   success: boolean;
   totalTables: number;
   topTablesByRows: {
     tableName: string;
     numRows: number;
   }[];
-}
-
+};

@@ -7,7 +7,8 @@ jsonTestRouter.get("/", async (_req, res) => {
   try {
     const data = await executeJsonTest();
     res.status(200).json(data);
-  } catch (error) {
+  }
+  catch (error) {
     res.status(500).json({
       success: false,
       error: (error as Error).message,

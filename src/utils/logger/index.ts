@@ -2,7 +2,8 @@ export abstract class Logger {
   static info(message: string, context?: Record<string, unknown>): void {
     if (context) {
       console.log(`[INFO] ${message}`, JSON.stringify(context));
-    } else {
+    }
+    else {
       console.log(`[INFO] ${message}`);
     }
   }
@@ -10,7 +11,8 @@ export abstract class Logger {
   static warn(message: string, context?: Record<string, unknown>): void {
     if (context) {
       console.warn(`[WARN] ${message}`, JSON.stringify(context));
-    } else {
+    }
+    else {
       console.warn(`[WARN] ${message}`);
     }
   }
@@ -22,9 +24,11 @@ export abstract class Logger {
   ): void {
     if (error instanceof Error) {
       console.error(`[ERROR] ${message} - ${error.message}`, error.stack, context || "");
-    } else if (error) {
+    }
+    else if (error) {
       console.error(`[ERROR] ${message}`, error, context || "");
-    } else {
+    }
+    else {
       console.error(`[ERROR] ${message}`, context || "");
     }
   }
@@ -32,7 +36,8 @@ export abstract class Logger {
   static debug(message: string, context?: Record<string, unknown>): void {
     if (context) {
       console.debug(`[DEBUG] ${message}`, JSON.stringify(context));
-    } else {
+    }
+    else {
       console.debug(`[DEBUG] ${message}`);
     }
   }

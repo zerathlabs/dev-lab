@@ -1,6 +1,6 @@
-import { db } from "@/db/index.js";
-import { sql } from "kysely";
 import type { JsonTestResponse } from "./model.js";
+import { sql } from "kysely";
+import { db } from "@/db/index.js";
 
 export async function executeJsonTest(): Promise<JsonTestResponse> {
   const result = await sql<{ JSON_DATA: string }>`

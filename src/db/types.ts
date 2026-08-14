@@ -1,3 +1,3 @@
-export interface Database {
+export type Database = {
   [key: string]: any;
-}
+};

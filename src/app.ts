@@ -1,8 +1,8 @@
 import cors from "cors";
 import express from "express";
 import { healthRouter } from "./modules/health/index.js";
-import { jsonTestRouter } from "./modules/json-test/index.js";
 import { apiRouter } from "./modules/index.js";
+import { jsonTestRouter } from "./modules/json-test/index.js";
 import { tablesRouter } from "./modules/tables/index.js";
 
 export const app = express();
