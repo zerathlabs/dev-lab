@@ -3,6 +3,7 @@ import express from "express";
 import { healthRouter } from "./modules/health/index.js";
 import { apiRouter } from "./modules/index.js";
 import { jsonTestRouter } from "./modules/json-test/index.js";
+import { ledgerTreeRouter } from "./modules/ledger-tree/index.js";
 import { tablesRouter } from "./modules/tables/index.js";
 
 export const app = express();
@@ -23,10 +24,17 @@ app.get("/", (_req, res) => {
 // Mount modular API routes under /api
 app.use("/api", apiRouter);
 
-// Direct top-level routes for quick testing
-app.use("/health", healthRouter);
-app.use("/tables", tablesRouter);
-app.use("/test-json", jsonTestRouter);
+// Route Registry for direct top-level testing endpoints
+const routes: Array<{ path: string; router: express.Router }> = [
+  { path: "/health", router: healthRouter },
+  { path: "/tables", router: tablesRouter },
+  { path: "/test-json", router: jsonTestRouter },
+  { path: "/ledger-tree", router: ledgerTreeRouter },
+];
+
+routes.forEach(({ path, router }) => {
+  app.use(path, router);
+});
 
 // 404 Catch-All Middleware for unmatched routes
 app.use((_req, res) => {

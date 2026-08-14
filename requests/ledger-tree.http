@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3000
+
+### 1. Get Financial Ledger Hierarchy Tree
+GET {{baseUrl}}/ledger-tree
+
+### 2. Get Financial Ledger Hierarchy Tree via /api
+GET {{baseUrl}}/api/ledger-tree
