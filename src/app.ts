@@ -27,3 +27,26 @@ app.use("/api", apiRouter);
 app.use("/health", healthRouter);
 app.use("/tables", tablesRouter);
 app.use("/test-json", jsonTestRouter);
+
+// 404 Catch-All Middleware for unmatched routes
+app.use((_req, res) => {
+  res.status(404).json({
+    success: false,
+    error: "Resource or endpoint not found",
+  });
+});
+
+// Centralized Global Error Handling Middleware
+app.use(
+  (
+    err: Error,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction,
+  ) => {
+    res.status(500).json({
+      success: false,
+      error: err.message || "Internal Server Error",
+    });
+  },
+);
