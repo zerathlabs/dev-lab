@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:3000
+
+### 1. List all tables in schema
+GET {{baseUrl}}/tables
+
+### 2. Search tables by keyword
+GET {{baseUrl}}/tables?search=emp
+
+### 3. List tables with metadata details (row counts, last analyzed)
+GET {{baseUrl}}/tables?details=true
+
+### 4. Search tables with metadata details
+GET {{baseUrl}}/tables?search=emp&details=true
+
+### 5. Get database overall summary & statistics
+GET {{baseUrl}}/tables/summary
+
+### 6. Get table column definitions & key constraints
+# Replace EMPLOYEES with any table name in your schema
+GET {{baseUrl}}/tables/EMPLOYEES
+
+### 7. Preview sample data rows from table (default limit = 10)
+GET {{baseUrl}}/tables/EMPLOYEES/data
+
+### 8. Preview sample data rows with pagination
+GET {{baseUrl}}/tables/EMPLOYEES/data?limit=5&offset=0

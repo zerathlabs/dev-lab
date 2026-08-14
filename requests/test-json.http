@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3000
+
+### 1. Test JSON Endpoint
+GET {{baseUrl}}/test-json
+
+### 2. Modular API Test JSON Endpoint
+GET {{baseUrl}}/api/test-json

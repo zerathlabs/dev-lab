@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:3000
+
+### 1. Root Service Ready Check
+GET {{baseUrl}}/
+
+### 2. Health & DB Connectivity Check
+GET {{baseUrl}}/health
+
+### 3. Modular API Health Route
+GET {{baseUrl}}/api/health
