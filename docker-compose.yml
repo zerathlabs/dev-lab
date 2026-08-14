@@ -1,0 +1,17 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-free:latest
+    container_name: oracle-playground-db
+    restart: always
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=accts
+      - APP_USER=accts
+      - APP_USER_PASSWORD=accts
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+volumes:
+  oracle_data:
+    driver: local

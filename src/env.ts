@@ -38,4 +38,8 @@ export const env = {
 
   CACHE_DRIVER: process.env.CACHE_DRIVER || (process.env.NODE_ENV === "test" ? "memory" : "sqlite"),
   CACHE_TTL_MS: process.env.CACHE_TTL_MS ? Number.parseInt(process.env.CACHE_TTL_MS, 10) : 60_000,
+
+  REMOTE_DB_CONNECT_STRING: process.env.REMOTE_DB_CONNECT_STRING || "otantiktest.dyndns.biz:1521/orcl",
+  REMOTE_DB_USERNAME: process.env.REMOTE_DB_USERNAME || "accts",
+  REMOTE_DB_PASSWORD: process.env.REMOTE_DB_PASSWORD || "accts",
 };
