@@ -1,6 +1,9 @@
 shellEmulator: true
-
 trustPolicy: no-downgrade
+
+packages:
+  - "labs/*"
+  - "packages/*"
 
 allowBuilds:
   esbuild: true

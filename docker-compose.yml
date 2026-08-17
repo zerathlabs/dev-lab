@@ -11,6 +11,9 @@ services:
       - APP_USER_PASSWORD=accts
     volumes:
       - oracle_data:/opt/oracle/oradata
+    profiles:
+      - oracle
+      - all
 
 volumes:
   oracle_data:

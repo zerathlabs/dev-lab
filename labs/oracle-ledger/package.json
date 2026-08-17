@@ -1,0 +1,36 @@
+{
+  "name": "@dev-lab/oracle-ledger",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsdown",
+    "compile": "bun build --compile --minify --sourcemap --bytecode ./src/index.ts --outfile server",
+    "sync:db": "tsx src/scripts/sync-remote-oracle.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "kysely": "^0.28.2",
+    "kysely-oracledb": "^3.1.2",
+    "oracledb": "^6.5.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/node": "20.14.9",
+    "@types/oracledb": "^7.0.2",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.2.2",
+    "tsdown": "^0.22.14",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.2",
+    "vitest": "^4.1.10"
+  }
+}
