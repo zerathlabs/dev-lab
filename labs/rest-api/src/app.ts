@@ -23,8 +23,8 @@ app.use("/", cacheMiddleware({ durationMs: 30_000 }));
 app.get("/", (_req, res) => {
   res.status(200).json({
     status: "OK",
-    service: "oracle-playground",
-    message: "Oracle DB Playground API ready for testing",
+    service: "@dev-lab/rest-api",
+    message: "REST API Playground ready for testing",
   });
 });
 

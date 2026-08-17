@@ -1,0 +1,27 @@
+{
+  "name": "@dev-lab/db",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "db:migrate": "tsx src/postgres/migrator.ts latest",
+    "db:migrate:down": "tsx src/postgres/migrator.ts down",
+    "db:seed": "tsx src/postgres/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "kysely": "^0.28.2",
+    "kysely-oracledb": "^3.1.2",
+    "oracledb": "^6.5.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.9",
+    "@types/oracledb": "^7.0.2",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.2"
+  }
+}

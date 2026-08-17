@@ -12,8 +12,8 @@ describe("Express App Base Suite", () => {
 
     expect(res.body).toEqual({
       status: "OK",
-      service: "oracle-playground",
-      message: "Oracle DB Playground API ready for testing",
+      service: "@dev-lab/rest-api",
+      message: "REST API Playground ready for testing",
     });
   });
 
