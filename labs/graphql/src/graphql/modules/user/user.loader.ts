@@ -15,7 +15,7 @@ export function createUserLoader() {
     const cachedUsers: (User | null)[] = [];
     const missingIds: number[] = [];
 
-    // 1. Try fetching from Redis L2 cache
+    // Try fetching from Redis L2 cache
     try {
       if (redis.status === "ready") {
         const cachedRaw = await redis.mget(...keys);
@@ -38,7 +38,7 @@ export function createUserLoader() {
       missingIds.push(...userIds);
     }
 
-    // 2. Fetch missing users from PostgreSQL in a single batched query
+    // Fetch missing users from PostgreSQL in a single batched query
     let fetchedUsers: User[] = [];
     if (missingIds.length > 0) {
       fetchedUsers = await pgDb

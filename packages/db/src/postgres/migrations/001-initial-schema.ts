@@ -2,7 +2,7 @@ import type { Kysely } from "kysely";
 import { sql } from "kysely";
 
 export async function up(db: Kysely<any>): Promise<void> {
-  // 1. Create Users Table
+  // Create Users Table
   await db.schema
     .createTable("users")
     .ifNotExists()
@@ -14,7 +14,7 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn("created_at", "timestamp", col => col.defaultTo(sql`now()`).notNull())
     .execute();
 
-  // 2. Create Categories Table
+  // Create Categories Table
   await db.schema
     .createTable("categories")
     .ifNotExists()
@@ -23,7 +23,7 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn("slug", "varchar(255)", col => col.notNull().unique())
     .execute();
 
-  // 3. Create Posts Table
+  // Create Posts Table
   await db.schema
     .createTable("posts")
     .ifNotExists()

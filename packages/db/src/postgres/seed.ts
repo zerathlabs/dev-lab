@@ -4,12 +4,12 @@ import { pgDb } from "./client.js";
 export async function seedPgDatabase() {
   console.log("[Seed] Seeding PostgreSQL database with demo data...");
 
-  // 1. Clean existing records
+  // Clean existing records
   await pgDb.deleteFrom("posts").execute();
   await pgDb.deleteFrom("categories").execute();
   await pgDb.deleteFrom("users").execute();
 
-  // 2. Insert Users
+  // Insert Users
   const users = await pgDb
     .insertInto("users")
     .values([
@@ -37,7 +37,7 @@ export async function seedPgDatabase() {
 
   console.log(`[Seed] Created ${users.length} users.`);
 
-  // 3. Insert Categories
+  // Insert Categories
   const categories = await pgDb
     .insertInto("categories")
     .values([
@@ -50,7 +50,7 @@ export async function seedPgDatabase() {
 
   console.log(`[Seed] Created ${categories.length} categories.`);
 
-  // 4. Insert Posts
+  // Insert Posts
   const posts = await pgDb
     .insertInto("posts")
     .values([
