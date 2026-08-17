@@ -4,7 +4,7 @@ import type { Kysely } from "kysely";
 import type { TokenPayload } from "../auth/jwt.js";
 import { pgDb } from "@dev-lab/db";
 import { verifyJwt } from "../auth/jwt.js";
-import { createUserLoader } from "../dataloaders/user.loader.js";
+import { createUserLoader } from "./modules/user/user.loader.js";
 
 export type GraphQLContext = {
   db: Kysely<PostgresDatabase>;

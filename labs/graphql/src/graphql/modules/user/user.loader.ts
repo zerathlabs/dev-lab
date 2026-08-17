@@ -1,7 +1,7 @@
 import type { User } from "@dev-lab/db";
 import { pgDb } from "@dev-lab/db";
 import DataLoader from "dataloader";
-import { getRedisClient } from "../utils/redis.js";
+import { getRedisClient } from "../../../utils/redis.js";
 
 /**
  * Batched User DataLoader with Redis L2 Caching.
