@@ -57,7 +57,7 @@ seed: ## Seed demo data
 	pnpm --filter @dev-lab/db db:seed
 
 sync: ## Run Remote -> Local Oracle DB synchronization
-	pnpm --filter @dev-lab/rest-api sync:db
+	pnpm --filter @dev-lab/db sync:oracle
 
 test: ## Run Vitest test suite across all workspace labs
 	pnpm -r test

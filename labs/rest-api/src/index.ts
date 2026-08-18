@@ -1,6 +1,6 @@
+import { initOracleDb } from "@dev-lab/db";
 import { sql } from "kysely";
 import { app } from "./app.js";
-import { initDatabase } from "./db/index.js";
 import { env } from "./env.js";
 import { Logger } from "./utils/logger/index.js";
 import { getNetworkIpAddresses } from "./utils/network.js";
@@ -8,7 +8,7 @@ import { getNetworkIpAddresses } from "./utils/network.js";
 async function startServer() {
   try {
     Logger.info("[Playground] Initializing Oracle Database connection...");
-    const db = await initDatabase();
+    const db = await initOracleDb();
 
     // Startup check query
     const testResult = await sql<{ CURRENT_TIME: string }>`

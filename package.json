@@ -7,7 +7,7 @@
     "dev": "pnpm --filter @dev-lab/rest-api dev",
     "dev:rest": "pnpm --filter @dev-lab/rest-api dev",
     "dev:graphql": "pnpm --filter @dev-lab/graphql dev",
-    "sync:db": "pnpm --filter @dev-lab/rest-api sync:db",
+    "sync:db": "pnpm --filter @dev-lab/db sync:oracle",
     "db:migrate": "pnpm --filter @dev-lab/db db:migrate",
     "db:migrate:down": "pnpm --filter @dev-lab/db db:migrate:down",
     "db:seed": "pnpm --filter @dev-lab/db db:seed",

@@ -17,7 +17,7 @@ export type OracleConfig = {
 };
 
 let oraclePoolPromise: Promise<oracledb.Pool> | null = null;
-let oracleDbPromise: Promise<Kysely<OracleDatabase>> | null = null;
+export let oracleDb: Kysely<OracleDatabase>;
 
 export async function getOraclePool(config: OracleConfig = {}): Promise<oracledb.Pool> {
   if (!oraclePoolPromise) {
@@ -44,13 +44,11 @@ export async function getOraclePool(config: OracleConfig = {}): Promise<oracledb
 }
 
 export async function initOracleDb(config: OracleConfig = {}): Promise<Kysely<OracleDatabase>> {
-  if (!oracleDbPromise) {
-    oracleDbPromise = (async () => {
-      const pool = await getOraclePool(config);
-      return new Kysely<OracleDatabase>({
-        dialect: new OracleDialect({ pool }),
-      });
-    })();
+  if (!oracleDb) {
+    const pool = await getOraclePool(config);
+    oracleDb = new Kysely<OracleDatabase>({
+      dialect: new OracleDialect({ pool }),
+    });
   }
-  return oracleDbPromise;
+  return oracleDb;
 }

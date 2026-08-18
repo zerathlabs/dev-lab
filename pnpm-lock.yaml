@@ -93,12 +93,6 @@ importers:
       kysely:
         specifier: ^0.28.2
         version: 0.28.17
-      kysely-oracledb:
-        specifier: ^3.1.2
-        version: 3.1.2(kysely@0.28.17)(oracledb@6.10.0)
-      oracledb:
-        specifier: ^6.5.0
-        version: 6.10.0
     devDependencies:
       '@types/cors':
         specifier: ^2.8.19
@@ -109,9 +103,6 @@ importers:
       '@types/node':
         specifier: 20.14.9
         version: 20.14.9
-      '@types/oracledb':
-        specifier: ^7.0.2
-        version: 7.0.2
       '@types/supertest':
         specifier: ^7.2.1
         version: 7.2.1

@@ -8,6 +8,7 @@
     "db:migrate": "tsx src/postgres/migrator.ts latest",
     "db:migrate:down": "tsx src/postgres/migrator.ts down",
     "db:seed": "tsx src/postgres/seed.ts",
+    "sync:oracle": "tsx src/scripts/sync-remote-oracle.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

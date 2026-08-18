@@ -60,4 +60,5 @@ export type OracleDatabase = {
   acmgroup1: AcmGroup1Table;
   acmgroup2: AcmGroup2Table;
   acmgroup3: AcmGroup3Table;
+  [key: string]: any;
 };

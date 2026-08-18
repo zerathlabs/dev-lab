@@ -7,8 +7,8 @@ import type {
   TablesResponse,
   TableSummaryItem,
 } from "./model.js";
+import { oracleDb } from "@dev-lab/db";
 import { sql } from "kysely";
-import { db } from "@/db/index.js";
 
 export async function fetchUserTables(options?: {
   search?: string;
@@ -27,7 +27,7 @@ export async function fetchUserTables(options?: {
           FROM USER_TABLES 
           WHERE TABLE_NAME LIKE ${searchPattern}
           ORDER BY TABLE_NAME ASC
-        `.execute(db)
+        `.execute(oracleDb)
       : await sql<{
           TABLE_NAME: string;
           NUM_ROWS: number | null;
@@ -36,7 +36,7 @@ export async function fetchUserTables(options?: {
           SELECT TABLE_NAME, NUM_ROWS, TO_CHAR(LAST_ANALYZED, 'YYYY-MM-DD HH24:MI:SS') AS LAST_ANALYZED 
           FROM USER_TABLES 
           ORDER BY TABLE_NAME ASC
-        `.execute(db);
+        `.execute(oracleDb);
 
     const tables: TableSummaryItem[] = result.rows.map(r => ({
       tableName: r.TABLE_NAME,
@@ -57,10 +57,10 @@ export async function fetchUserTables(options?: {
         SELECT TABLE_NAME FROM USER_TABLES 
         WHERE TABLE_NAME LIKE ${searchPattern}
         ORDER BY TABLE_NAME ASC
-      `.execute(db)
+      `.execute(oracleDb)
     : await sql<{ TABLE_NAME: string }>`
         SELECT TABLE_NAME FROM USER_TABLES ORDER BY TABLE_NAME ASC
-      `.execute(db);
+      `.execute(oracleDb);
 
   const tables = result.rows.map(r => r.TABLE_NAME);
 
@@ -95,7 +95,7 @@ export async function fetchTableDetails(tableName: string): Promise<TableDetails
     FROM USER_TAB_COLUMNS 
     WHERE TABLE_NAME = ${formattedTableName} 
     ORDER BY COLUMN_ID ASC
-  `.execute(db);
+  `.execute(oracleDb);
 
   if (colsResult.rows.length === 0) {
     throw new Error(`Table "${formattedTableName}" does not exist in schema or has no columns.`);
@@ -130,7 +130,7 @@ export async function fetchTableDetails(tableName: string): Promise<TableDetails
     WHERE c.TABLE_NAME = ${formattedTableName}
       AND c.CONSTRAINT_TYPE IN ('P', 'R', 'U', 'C')
     ORDER BY c.CONSTRAINT_TYPE, c.CONSTRAINT_NAME, cc.POSITION
-  `.execute(db);
+  `.execute(oracleDb);
 
   const constraintTypeMap: Record<string, string> = {
     P: "PRIMARY KEY",
@@ -165,7 +165,7 @@ export async function fetchTableData(
   // Validate table existence against USER_TABLES
   const existsResult = await sql<{ TABLE_NAME: string }>`
     SELECT TABLE_NAME FROM USER_TABLES WHERE TABLE_NAME = ${formattedTableName}
-  `.execute(db);
+  `.execute(oracleDb);
 
   if (existsResult.rows.length === 0) {
     throw new Error(`Table "${formattedTableName}" does not exist in schema.`);
@@ -177,7 +177,7 @@ export async function fetchTableData(
   const dataResult = await sql<Record<string, unknown>>`
     SELECT * FROM ${sql.table(formattedTableName)} 
     OFFSET ${safeOffset} ROWS FETCH NEXT ${safeLimit} ROWS ONLY
-  `.execute(db);
+  `.execute(oracleDb);
 
   return {
     success: true,
@@ -192,14 +192,14 @@ export async function fetchTableData(
 export async function fetchDatabaseSummary(): Promise<DatabaseSummaryResponse> {
   const countResult = await sql<{ TOTAL_TABLES: number }>`
     SELECT COUNT(*) AS TOTAL_TABLES FROM USER_TABLES
-  `.execute(db);
+  `.execute(oracleDb);
 
   const topTablesResult = await sql<{ TABLE_NAME: string; NUM_ROWS: number | null }>`
     SELECT TABLE_NAME, NVL(NUM_ROWS, 0) AS NUM_ROWS 
     FROM USER_TABLES 
     ORDER BY NVL(NUM_ROWS, 0) DESC 
     FETCH NEXT 5 ROWS ONLY
-  `.execute(db);
+  `.execute(oracleDb);
 
   return {
     success: true,
